@@ -1,0 +1,26 @@
+# On every pull request and push to master: gofmt, go vet, the tests, and a build for
+# Windows, where the tool runs. Branch protection requires this job on PRs.
+name: ci
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: |
+          unformatted=$(gofmt -l .)
+          [ -z "$unformatted" ] || { echo "Not gofmt-formatted:"; echo "$unformatted"; exit 1; }
+      - run: go vet ./...
+      - run: go test ./...
+      - name: build for Windows
+        run: GOOS=windows GOARCH=amd64 go build -o /dev/null .
