@@ -27,3 +27,8 @@ jobs:
       - uses: https://gitea.dzonder.net/dzonder/homelab/.gitea/actions/notify-failure@master
         if: failure()
         with: {webhook: "${{ secrets.CI_DISCORD_WEBHOOK_URL }}"}
+
+  # Commit messages against dzonder/homelab README, *Commit messages*
+  commits:
+    uses: dzonder/homelab/.gitea/workflows/commits.yml@master
+    secrets: inherit
