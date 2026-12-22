@@ -24,3 +24,6 @@ jobs:
       - run: go test ./...
       - name: build for Windows
         run: GOOS=windows GOARCH=amd64 go build -o /dev/null .
+      - uses: https://gitea.dzonder.net/dzonder/homelab/.gitea/actions/notify-failure@master
+        if: failure()
+        with: {webhook: "${{ secrets.CI_DISCORD_WEBHOOK_URL }}"}
